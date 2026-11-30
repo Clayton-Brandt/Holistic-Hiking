@@ -31,4 +31,15 @@
 </ItemGroup>
 
 
+<!-- Unit Tests File -->
+<ItemGroup>
+    <!-- Prevent the MVC application from compiling test files -->
+    <Compile Remove="Holistic-Hiking.Tests/**/*.cs" />
+
+    <!-- Exclude test project files from application content -->
+    <Content Remove="Holistic-Hiking.Tests/**" />
+    <EmbeddedResource Remove="Holistic-Hiking.Tests/**" />
+    <None Remove="Holistic-Hiking.Tests/**" />
+</ItemGroup>
+
 </Project>
