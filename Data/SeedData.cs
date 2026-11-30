@@ -25,8 +25,8 @@ public static class SeedData
                 UserName = email,
                 Email = email,
                 EmailConfirmed = true,
-                FirstName = "firstName",
-                LastName = "lastName",
+                FirstName = "John",
+                LastName = "Hiking",
                 UserBio = "A short bio"
             };
             var result = await userManager.CreateAsync(testUser, DemoPassword);
