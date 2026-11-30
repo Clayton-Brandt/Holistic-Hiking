@@ -139,9 +139,6 @@ namespace Holistic_Hiking.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Rating")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("TrailId");
 
                     b.ToTable("Trails");
@@ -154,8 +151,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 4.5999999999999996,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Alum Cave Trail",
-                            Rating = 0
+                            Name = "Alum Cave Trail"
                         },
                         new
                         {
@@ -164,8 +160,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 2.6000000000000001,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Laurel Falls Trail",
-                            Rating = 0
+                            Name = "Laurel Falls Trail"
                         },
                         new
                         {
@@ -174,8 +169,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 8.0,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Ramsey Cascades Trail",
-                            Rating = 0
+                            Name = "Ramsey Cascades Trail"
                         },
                         new
                         {
@@ -184,8 +178,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 4.0,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Chimney Tops Trail",
-                            Rating = 0
+                            Name = "Chimney Tops Trail"
                         },
                         new
                         {
@@ -194,8 +187,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 5.4000000000000004,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Rainbow Falls Trail",
-                            Rating = 0
+                            Name = "Rainbow Falls Trail"
                         },
                         new
                         {
@@ -204,8 +196,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 5.0,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Abrams Falls Trail",
-                            Rating = 0
+                            Name = "Abrams Falls Trail"
                         },
                         new
                         {
@@ -214,8 +205,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 8.0,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Charlies Bunion",
-                            Rating = 0
+                            Name = "Charlies Bunion"
                         },
                         new
                         {
@@ -224,8 +214,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 3.6000000000000001,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Andrews Bald",
-                            Rating = 0
+                            Name = "Andrews Bald"
                         },
                         new
                         {
@@ -234,8 +223,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 2.6000000000000001,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Grotto Falls",
-                            Rating = 0
+                            Name = "Grotto Falls"
                         },
                         new
                         {
@@ -244,8 +232,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 11.300000000000001,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Gregory Bald",
-                            Rating = 0
+                            Name = "Gregory Bald"
                         },
                         new
                         {
@@ -254,8 +241,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 4.0,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Porters Creek Trail",
-                            Rating = 0
+                            Name = "Porters Creek Trail"
                         },
                         new
                         {
@@ -264,8 +250,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 8.3000000000000007,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Middle Prong Trail",
-                            Rating = 0
+                            Name = "Middle Prong Trail"
                         },
                         new
                         {
@@ -274,8 +259,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 3.0,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Baskins Creek Falls",
-                            Rating = 0
+                            Name = "Baskins Creek Falls"
                         },
                         new
                         {
@@ -284,8 +268,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 4.9000000000000004,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Little River Trail",
-                            Rating = 0
+                            Name = "Little River Trail"
                         },
                         new
                         {
@@ -294,8 +277,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 13.9,
                             Location = "Great Smoky Mountains National Park",
-                            Name = "Bullhead Trail",
-                            Rating = 0
+                            Name = "Bullhead Trail"
                         },
                         new
                         {
@@ -304,8 +286,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 4.5,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Twin Arches Loop",
-                            Rating = 0
+                            Name = "Twin Arches Loop"
                         },
                         new
                         {
@@ -314,8 +295,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 3.0,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Slave Falls and Needle Arch",
-                            Rating = 0
+                            Name = "Slave Falls and Needle Arch"
                         },
                         new
                         {
@@ -324,8 +304,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 3.5,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Middle Creek Loop",
-                            Rating = 0
+                            Name = "Middle Creek Loop"
                         },
                         new
                         {
@@ -334,8 +313,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 7.0999999999999996,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Rock Creek Loop",
-                            Rating = 0
+                            Name = "Rock Creek Loop"
                         },
                         new
                         {
@@ -344,8 +322,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 5.5,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Honey Creek Loop",
-                            Rating = 0
+                            Name = "Honey Creek Loop"
                         },
                         new
                         {
@@ -354,8 +331,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 3.6000000000000001,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Oscar Blevins Farm Loop",
-                            Rating = 0
+                            Name = "Oscar Blevins Farm Loop"
                         },
                         new
                         {
@@ -364,8 +340,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 2.6000000000000001,
                             Location = "Big South Fork National River and Recreation Area",
-                            Name = "Sunset Overlook",
-                            Rating = 0
+                            Name = "Sunset Overlook"
                         },
                         new
                         {
@@ -374,8 +349,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 0.69999999999999996,
                             Location = "Fall Creek Falls State Park",
-                            Name = "Base of the Falls Trail",
-                            Rating = 0
+                            Name = "Base of the Falls Trail"
                         },
                         new
                         {
@@ -384,8 +358,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 3.1000000000000001,
                             Location = "Fall Creek Falls State Park",
-                            Name = "Gorge Overlook and Woodland Loop",
-                            Rating = 0
+                            Name = "Gorge Overlook and Woodland Loop"
                         },
                         new
                         {
@@ -394,8 +367,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 5.2000000000000002,
                             Location = "Fall Creek Falls State Park",
-                            Name = "Piney Creek Falls and Lower Loop",
-                            Rating = 0
+                            Name = "Piney Creek Falls and Lower Loop"
                         },
                         new
                         {
@@ -404,8 +376,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 4.2000000000000002,
                             Location = "Fall Creek Falls State Park",
-                            Name = "Gilbert Gaul Trail",
-                            Rating = 0
+                            Name = "Gilbert Gaul Trail"
                         },
                         new
                         {
@@ -414,8 +385,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 1.5,
                             Location = "Burgess Falls State Park",
-                            Name = "Burgess Falls River Trail",
-                            Rating = 0
+                            Name = "Burgess Falls River Trail"
                         },
                         new
                         {
@@ -424,8 +394,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 2.5,
                             Location = "Cummins Falls State Park",
-                            Name = "Cummins Falls Gorge Trail",
-                            Rating = 0
+                            Name = "Cummins Falls Gorge Trail"
                         },
                         new
                         {
@@ -434,8 +403,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Hard",
                             Length = 8.1999999999999993,
                             Location = "Virgin Falls State Natural Area",
-                            Name = "Virgin Falls Trail",
-                            Rating = 0
+                            Name = "Virgin Falls Trail"
                         },
                         new
                         {
@@ -444,8 +412,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Easy",
                             Length = 2.0,
                             Location = "Savage Gulf State Park",
-                            Name = "Stone Door Trail",
-                            Rating = 0
+                            Name = "Stone Door Trail"
                         },
                         new
                         {
@@ -454,8 +421,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 2.6000000000000001,
                             Location = "Cherokee National Forest",
-                            Name = "Margarette Falls Trail",
-                            Rating = 0
+                            Name = "Margarette Falls Trail"
                         },
                         new
                         {
@@ -464,8 +430,7 @@ namespace Holistic_Hiking.Data.Migrations
                             Difficulty = "Moderate",
                             Length = 2.0,
                             Location = "Roan Highlands",
-                            Name = "Round Bald via Carvers Gap",
-                            Rating = 0
+                            Name = "Round Bald via Carvers Gap"
                         });
                 });
 
@@ -709,7 +674,7 @@ namespace Holistic_Hiking.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("Holistic_Hiking.Models.Entities.User", "User")
-                        .WithMany()
+                        .WithMany("Ratings")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -801,6 +766,8 @@ namespace Holistic_Hiking.Data.Migrations
             modelBuilder.Entity("Holistic_Hiking.Models.Entities.User", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Ratings");
 
                     b.Navigation("SavedTrails");
                 });

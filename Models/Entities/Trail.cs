@@ -19,9 +19,6 @@ public class Trail
     // Difficulty
     public string Difficulty {get; set;} = string.Empty;
 
-    // Rating -- Remove this to make its own rating entity
-    public int Rating {get; set;}
-
     // Description
     public string Description {get; set;} = string.Empty;
 
