@@ -9,6 +9,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Trail> Trails => Set<Trail>();
     public DbSet<Comment> Comments => Set<Comment>();
     public DbSet<SavedTrail> SavedTrails { get; set; }
+    public DbSet<Rating> Ratings => Set<Rating>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -36,6 +37,30 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Cascade);
         });
+
+        builder.Entity<Rating>(entity =>
+    {
+        entity.HasKey(r => r.RatingId);
+
+        entity.Property(r => r.Value)
+          .IsRequired();
+
+        // DB-level 1-5 constraint (SQLite honors CHECK constraints)
+        entity.ToTable(t => t.HasCheckConstraint("CK_Rating_Value", "\"Value\" >= 1 AND \"Value\" <= 5"));
+
+        // One rating per user per trail
+        entity.HasIndex(r => new { r.TrailId, r.UserId }).IsUnique();
+
+        entity.HasOne(r => r.Trail)
+          .WithMany(t => t.Ratings)
+          .HasForeignKey(r => r.TrailId)
+          .OnDelete(DeleteBehavior.Cascade);
+
+        entity.HasOne(r => r.User)
+          .WithMany()
+          .HasForeignKey(r => r.UserId)
+          .OnDelete(DeleteBehavior.Cascade);
+    });
 
         // Saved/Bookmarked Trails        
         builder.Entity<SavedTrail>()
