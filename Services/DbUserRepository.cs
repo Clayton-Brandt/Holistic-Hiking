@@ -69,6 +69,8 @@ public class DbUserRepository : IUserRepository
                 .ThenInclude(c => c.Trail)
             .Include(u => u.SavedTrails)
                 .ThenInclude(s => s.Trail)
+            .Include(u => u.Ratings)
+                .ThenInclude(r => r.Trail)
             .FirstOrDefaultAsync(u => u.Id == id);
     }
 
