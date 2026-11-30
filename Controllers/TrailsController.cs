@@ -51,7 +51,9 @@ public class TrailsController : Controller
         // Filter by rating
         if (rating.HasValue)
         {
-            trails = trails.Where(t => t.Rating == rating.Value);
+            trails = trails.Where(t =>
+                t.Ratings.Any() &&
+                Math.Round(t.Ratings.Average(r => r.Value)) == rating.Value);
         }
 
         // Preserve selected filters when the page reloads

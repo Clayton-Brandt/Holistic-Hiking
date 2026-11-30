@@ -97,7 +97,11 @@
                                         <dd class="col-sm-9">@trail.Difficulty</dd>
 
                                         <dt class="col-sm-3">Rating</dt>
-                                        <dd class="col-sm-9">@(trail.Rating > 0 ? $"{trail.Rating} / 5" : "Not yet rated")</dd>
+                                        <dd class="col-sm-9">
+                                            @(trail.Ratings.Any()
+                                                ? $"{trail.Ratings.Average(r => r.Value):0.0} / 5 ({trail.Ratings.Count})"
+                                                : "Not yet rated")
+                                        </dd>
                                     </dl>
 
                                     <p class="card-text">@trail.Description</p>
