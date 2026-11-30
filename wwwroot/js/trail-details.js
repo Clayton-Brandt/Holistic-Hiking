@@ -1,4 +1,25 @@
 // The following section was assisted by AI as I am still new to JavaScript at the moment. - Luke
+
+async function request(url, method = `GET`, body = null) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  if (res.redirected)
+    throw new Error(`Your session has expired. Please log in again.`);
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(
+      data?.error ?? `Something went wrong. Please try again in a few minutes.`,
+    );
+  }
+
+  const isJson = res.headers.get(`content-type`)?.includes(`application/json`);
+  return isJson ? res.json() : null;
+}
+
 (() => {
   const section = document.getElementById(`comments`);
   if (!section) return;
@@ -19,29 +40,6 @@
     });
   }
 
-  async function request(url, method = `GET`, body = null) {
-    const res = await fetch(url, {
-      method,
-      headers: body ? { "Content-Type": "application/json" } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
-    });
-
-    if (res.redirected)
-      throw new Error(`Your session has expired. Please log in again.`);
-    if (!res.ok) {
-      const data = await res.json().catch(() => null);
-      throw new Error(
-        data?.error ??
-          `Something went wrong. Please try again in a few minutes.`,
-      );
-    }
-
-    const isJson = res.headers
-      .get(`content-type`)
-      ?.includes(`application/json`);
-    return isJson ? res.json() : null;
-  }
-
   function updateCommentCount() {
     const total = list.children.length;
     count.textContent = total ? `(${total})` : ``;
@@ -59,7 +57,9 @@
     const author = document.createElement(`a`);
     author.href = `/Users/Profile?id=${encodeURIComponent(comment.userId)}`;
     author.className = `fw-semibold`;
-    const fullName = [comment.firstName, comment.lastName].filter(Boolean).join(` `);
+    const fullName = [comment.firstName, comment.lastName]
+      .filter(Boolean)
+      .join(` `);
     author.textContent = fullName || `Unknown User`;
 
     const date = document.createElement(`small`);
@@ -226,19 +226,81 @@
     button.disabled = true;
 
     try {
-      const res = await fetch(form.action, { method: `POST`, body: new FormData(form) });
+      const res = await fetch(form.action, {
+        method: `POST`,
+        body: new FormData(form),
+      });
 
       if (!res.ok || !res.url.includes(`/Users/Dashboard`)) throw new Error();
 
       saved = !saved;
       render();
-      status.textContent = saved ? `Saved to your favorites.` : `Removed from your favorites.`;
-    }
-    catch {
+      status.textContent = saved
+        ? `Saved to your favorites.`
+        : `Removed from your favorites.`;
+    } catch {
       status.textContent = `Something went wrong. Please try again in a few minutes.`;
-    }
-    finally {
+    } finally {
       button.disabled = false;
     }
   });
+})();
+
+// Ratings system.
+(() => {
+  const section = document.getElementById(`rating`);
+  if (!section) return;
+
+  const trailId = Number(section.dataset.trailId);
+  const summary = document.getElementById(`rating-summary`);
+  const stars = document.getElementById(`rating-stars`);
+  const removeButton = document.getElementById(`rating-remove`);
+  const status = document.getElementById(`rating-status`);
+
+  function render(dto) {
+    summary.textContent = dto.count
+      ? `${dto.average.toFixed(1)} / 5 (${dto.count} rating${dto.count === 1 ? `` : `s`})`
+      : `Not yet rated`;
+
+    // Signed-out users only see the summary.
+    if (!stars) return;
+    stars.querySelectorAll(`button`).forEach((button) => {
+      const value = Number(button.dataset.value);
+      button.querySelector(`i`).className =
+        `bi ${value <= (dto.myRating ?? 0) ? `bi-star-fill` : `bi-star`}`;
+      button.setAttribute(`aria-pressed`, String(value === dto.myRating));
+    });
+    removeButton.hidden = dto.myRating == null;
+  }
+
+  stars?.addEventListener(`click`, async (e) => {
+    const button = e.target.closest(`button[data-value]`);
+    if (!button) return;
+
+    status.textContent = ``;
+    try {
+      render(
+        await request(`/Ratings/Rate`, `POST`, {
+          trailId,
+          value: Number(button.dataset.value),
+        }),
+      );
+      status.textContent = `Thanks for rating!`;
+    } catch (err) {
+      status.textContent = err.message;
+    }
+  });
+
+  removeButton?.addEventListener(`click`, async () => {
+    try {
+      render(await request(`/Ratings/Delete?trailId=${trailId}`, `DELETE`));
+      status.textContent = `Your rating was removed.`;
+    } catch (err) {
+      status.textContent = err.message;
+    }
+  });
+
+  request(`/Ratings/ForTrail?trailId=${trailId}`)
+    .then(render)
+    .catch(() => (summary.textContent = `Rating unavailable`));
 })();
