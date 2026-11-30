@@ -50,6 +50,41 @@ namespace Holistic_Hiking.Data.Migrations
                     b.ToTable("Comments");
                 });
 
+            modelBuilder.Entity("Holistic_Hiking.Models.Entities.Rating", b =>
+                {
+                    b.Property<int>("RatingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TrailId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Value")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RatingId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("TrailId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("Ratings", t =>
+                        {
+                            t.HasCheckConstraint("CK_Rating_Value", "\"Value\" >= 1 AND \"Value\" <= 5");
+                        });
+                });
+
             modelBuilder.Entity("Holistic_Hiking.Models.Entities.SavedTrail", b =>
                 {
                     b.Property<int>("SavedTrailId")
@@ -665,6 +700,25 @@ namespace Holistic_Hiking.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Holistic_Hiking.Models.Entities.Rating", b =>
+                {
+                    b.HasOne("Holistic_Hiking.Models.Entities.Trail", "Trail")
+                        .WithMany("Ratings")
+                        .HasForeignKey("TrailId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Holistic_Hiking.Models.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trail");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Holistic_Hiking.Models.Entities.SavedTrail", b =>
                 {
                     b.HasOne("Holistic_Hiking.Models.Entities.Trail", "Trail")
@@ -738,6 +792,8 @@ namespace Holistic_Hiking.Data.Migrations
             modelBuilder.Entity("Holistic_Hiking.Models.Entities.Trail", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Ratings");
 
                     b.Navigation("SavedByUsers");
                 });
