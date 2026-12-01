@@ -42,10 +42,35 @@
                         <dd class="col-7">@Model.Difficulty</dd>
 
                         <dt class="col-5">Rating</dt>
-                        <dd class="col-7 mb-0">@(Model.Rating > 0 ? $"{Model.Rating} / 5" : "Not yet rated")</dd>
+                        <dd id="rating-summary" class="col-7 mb-0">Loading...</dd>
                     </dl>
                 </div>
             </div>
+            <!--- Rating --->
+            <div id="rating" class="card mt-4" data-trail-id="@Model.TrailId">
+                <div class="card-body">
+                    <h2 class="card-title h4">Your Rating</h2>
+                    @if (signedIn)
+                    {
+                        <div id="rating-stars" class="rating-stars mb-2" role="group" aria-label="Rate this trail">
+                            @for (var i = 1; i <= 5; i++)
+                            {
+                                <button type="button" class="btn btn-link p-0 fs-4" data-value="@i"
+                                        aria-label="@i star@(i > 1 ? "s" : "")" aria-pressed="false">
+                                    <i class="bi bi-star" aria-hidden="true"></i>
+                                </button>
+                            }
+                        </div>
+                        <button id="rating-remove" type="button" class="btn btn-link btn-sm p-0 text-danger" hidden>Remove my rating</button>
+                        <p id="rating-status" class="small text-body-secondary mb-0" role="status"></p>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Context.Request.Path">Log in to rate this trail.</a>
+                    }
+                </div>
+            </div>
+
             <div class="card mt-4">
                 <div class="card-body">
                     <h2 class="card-title h4">Actions</h2>

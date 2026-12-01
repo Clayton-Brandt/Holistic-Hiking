@@ -127,11 +127,34 @@
                 </div>
             </section>
 
-            <!--- Ratings (Not Implemented Yet) --->
+            <!--- Ratings --->
             <section class="card mt-4">
                 <div class="card-body">
                     <h2 id="ratings-heading" class="card-title h4">My Trail Ratings</h2>
-                    <p class="text-body-secondary mb-0">Trail ratings are coming soon!</p>
+                    @if (Model.Ratings.Any())
+                    {
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var rating in Model.Ratings.OrderByDescending(r => r.UpdatedAt ?? r.CreatedAt).Take(5))
+                            {
+                                <li class="comment">
+                                    <span class="rating-stars" aria-label="@rating.Value out of 5 stars">
+                                        @for (var i = 1; i <= 5; i++)
+                                        {
+                                            <i class="bi @(i <= rating.Value ? "bi-star-fill" : "bi-star")" aria-hidden="true"></i>
+                                        }
+                                    </span>
+                                    &middot;
+                                    <a asp-controller="Trails" asp-action="Details" asp-route-id="@rating.TrailId" asp-fragment="rating">
+                                        @rating.Trail.Name
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-body-secondary mb-0">You haven't rated any trails yet.</p>
+                    }
                 </div>
             </section>
         </div>

@@ -32,6 +32,5 @@ public class User : IdentityUser
     // User -> SavedTrail (1:M)
     public ICollection<SavedTrail> SavedTrails { get; set; } = [];
 
-    // Uncomment when trail ratings are implemented
-    // public ICollection<Rating> Ratings { get; set; } = [];
+    public ICollection<Rating> Ratings { get; set; } = [];
 }

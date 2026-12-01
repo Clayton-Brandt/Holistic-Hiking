@@ -25,8 +25,8 @@ public static class SeedData
                 UserName = email,
                 Email = email,
                 EmailConfirmed = true,
-                FirstName = "firstName",
-                LastName = "lastName",
+                FirstName = "John",
+                LastName = "Hiking",
                 UserBio = "A short bio"
             };
             var result = await userManager.CreateAsync(testUser, DemoPassword);
@@ -50,6 +50,8 @@ public static class SeedData
 
     private record DemoComment(int TrailId, int DaysAgo, string Text);
 
+    private record DemoRating(int TrailId, int DaysAgo, int Value);
+
     private record DemoUser(
         string Email,
         string FirstName,
@@ -57,7 +59,8 @@ public static class SeedData
         string? Bio,
         DateOnly JoinDate,
         int[] SavedTrailIds,
-        DemoComment[] Comments);
+        DemoComment[] Comments,
+        DemoRating[] Ratings);
 
     private static readonly DemoUser[] DemoUsers =
     [
@@ -70,6 +73,13 @@ public static class SeedData
                 new(9, 41, "Walking behind the falls never gets old. Go early on a weekday, the parking lot fills up fast."),
                 new(5, 30, "Steady climb the whole way up but the falls at the top are worth it. Rocks near the base are slick."),
                 new(27, 12, "Great short river walk with a big payoff. Bring water, the stairs on the way back are a workout."),
+            ],
+            [
+                new(1, 48, 4),
+                new(9, 41, 5),
+                new(5, 30, 4),
+                new(27, 12, 5),
+                new(23, 20, 5),
             ]),
 
         new("devon.price@example.com", "Devon", "Price",
@@ -81,6 +91,13 @@ public static class SeedData
                 new(7, 38, "Exposed rock at the end has huge views. Windy and cold up top even in late summer, pack a layer."),
                 new(3, 20, "Toughest hike I've done in the park. The last stretch to the cascades is all rock and roots."),
                 new(32, 6, "Grassy balds and 360 views. Clouds rolled in fast, so check the forecast before you go."),
+            ],
+            [
+                new(1, 55, 4),
+                new(7, 38, 5),
+                new(3, 20, 4),
+                new(32, 6, 5),
+                new(10, 15, 3),
             ]),
 
         new("priya.raman@example.com", "Priya", "Raman",
@@ -92,6 +109,12 @@ public static class SeedData
                 new(16, 27, "The arches are massive in person. Late afternoon light through the north arch is beautiful."),
                 new(22, 15, "Easy walk to an overlook that's perfect for sunset photos. Bring a headlamp for the walk back."),
                 new(8, 9, "Wide open bald with views across the ridges. Lots of wildflowers in early summer."),
+            ],
+            [
+                new(1, 35, 5),
+                new(16, 27, 5),
+                new(22, 15, 4),
+                new(8, 9, 5),
             ]),
 
         new("sam.okafor@example.com", "Sam", "Okafor",
@@ -103,6 +126,13 @@ public static class SeedData
                 new(14, 18, "Flat and shaded, great for a first hike. I saw a couple of people fly fishing along the river."),
                 new(21, 10, "Nice loop past an old homestead. Good for families, the kids loved the barn."),
                 new(11, 4, "Mostly gentle grade along the creek. Lots of old stone walls along the trail."),
+            ],
+            [
+                new(1, 7, 5),
+                new(14, 18, 4),
+                new(21, 10, 4),
+                new(11, 4, 3),
+                new(9, 12, 5),
             ]),
 
         new("ellie.brandt@example.com", "Ellie", null,
@@ -112,6 +142,10 @@ public static class SeedData
             [
                 new(1, 5, "Busy on the weekend but worth it. Wear real hiking shoes, the upper section gets rocky and wet."),
                 new(6, 3, "Wide waterfall and a nice pool at the bottom. Please don't swim here, the current is dangerous."),
+            ],
+            [
+                new(1, 5, 3),
+                new(6, 3, 4),
             ]),
 
         new("marcus.webb@example.com", "Marcus", "Webb",
@@ -125,6 +159,16 @@ public static class SeedData
                 new(29, 33, "Long day but you pass several waterfalls on the way. Virgin Falls disappearing into the cave is unique."),
                 new(20, 21, "Rock-hopping, ladders and a few tight squeezes. Way more fun than the mileage suggests."),
                 new(25, 8, "Lovely loop with a swinging bridge over the creek. Fall color was just starting."),
+            ],
+            [
+                new(1, 70, 4),
+                new(23, 62, 5),
+                new(30, 47, 4),
+                new(29, 33, 5),
+                new(20, 21, 5),
+                new(25, 8, 4),
+                new(24, 40, 3),
+                new(26, 28, 2),
             ]),
     ];
 
@@ -174,6 +218,17 @@ public static class SeedData
                     TrailId = comment.TrailId,
                     Text = comment.Text,
                     CreatedAt = DateTime.UtcNow.AddDays(-comment.DaysAgo)
+                });
+            }
+
+            foreach (var rating in demo.Ratings.Where(r => existingTrailIds.Contains(r.TrailId)))
+            {
+                db.Ratings.Add(new Rating
+                {
+                    UserId = user.Id,
+                    TrailId = rating.TrailId,
+                    Value = rating.Value,
+                    CreatedAt = DateTime.UtcNow.AddDays(-rating.DaysAgo)
                 });
             }
 

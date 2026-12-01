@@ -58,7 +58,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
           .OnDelete(DeleteBehavior.Cascade);
 
         entity.HasOne(r => r.User)
-          .WithMany()
+          .WithMany(u => u.Ratings)
           .HasForeignKey(r => r.UserId)
           .OnDelete(DeleteBehavior.Cascade);
     });
