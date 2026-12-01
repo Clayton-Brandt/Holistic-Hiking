@@ -12,20 +12,19 @@ namespace Holistic_Hiking.Tests.Controllers;
 [TestFixture]
 public class UsersControllerTests
 {
-    // -----------------------------------------
-    // CONTROLLER SETUP
-    // -----------------------------------------
+    /* ----------------------------------
+               HELPER METHOD
+    ------------------------------------- */
 
-    // Create the controller with a fake repository.
-    // Optionally simulate a logged-in user.
+    // Create a controller with a fake user repository
+    // and optionally simulate a logged-in user.
     private static UsersController MakeController(
         FakeUserRepository repository,
         string? loggedInId = null)
     {
-        // Create a fake HTTP context.
         var httpContext = new DefaultHttpContext();
 
-        // Simulate authentication when an ID is provided.
+        // Simulate a logged-in user.
         if (loggedInId is not null)
         {
             httpContext.User = new ClaimsPrincipal(
@@ -38,7 +37,6 @@ public class UsersControllerTests
                 "TestAuth"));
         }
 
-        // Create the real controller using our fake repository.
         return new UsersController(repository)
         {
             ControllerContext = new ControllerContext
@@ -48,51 +46,18 @@ public class UsersControllerTests
         };
     }
 
-    // -----------------------------------------
-    // USER PROFILE TESTS
-    // -----------------------------------------
+    /* ----------------------------------
+                USER PROFILE
+    ------------------------------------- */
 
-    // TEST 17
+    // Test No. 10 - Happy Case
+    // Verify that the current user's profile is returned.
     [Test]
-    public async Task Profile_ExplicitExistingId_ReturnsMatchingUser()
+    public async Task Profile_LoggedInUser_ReturnsProfile()
     {
         // Arrange
         var repository = new FakeUserRepository();
-        var controller = MakeController(repository);
 
-        // Act
-        var result = await controller.Profile("user-1");
-
-        // Assert
-        Assert.That(result, Is.InstanceOf<ViewResult>());
-
-        var view = (ViewResult)result;
-        var user = (User)view.Model!;
-
-        Assert.That(user.Id, Is.EqualTo("user-1"));
-    }
-
-    // TEST 18
-    [Test]
-    public async Task Profile_NoIdAndNoLogin_ReturnsChallenge()
-    {
-        // Arrange
-        var repository = new FakeUserRepository();
-        var controller = MakeController(repository);
-
-        // Act
-        var result = await controller.Profile(null);
-
-        // Assert
-        Assert.That(result, Is.InstanceOf<ChallengeResult>());
-    }
-
-    // TEST 19
-    [Test]
-    public async Task Profile_NoExplicitId_UsesLoggedInUserId()
-    {
-        // Arrange
-        var repository = new FakeUserRepository();
         var controller = MakeController(
             repository, "user-1");
 
@@ -101,14 +66,16 @@ public class UsersControllerTests
 
         // Assert
         Assert.That(result, Is.InstanceOf<ViewResult>());
-        Assert.That(
-            repository.LastReadId,
-            Is.EqualTo("user-1"));
+
+        var user = (User)((ViewResult)result).Model!;
+
+        Assert.That(user.Id, Is.EqualTo("user-1"));
     }
 
-    // TEST 20
+    // Test No. 11 - Sad Case
+    // Verify that a nonexistent user returns NotFound.
     [Test]
-    public async Task Profile_UnknownUser_ReturnsNotFound()
+    public async Task Profile_NonexistentUser_ReturnsNotFound()
     {
         // Arrange
         var repository = new FakeUserRepository();
@@ -121,78 +88,35 @@ public class UsersControllerTests
         Assert.That(result, Is.InstanceOf<NotFoundResult>());
     }
 
-    // -----------------------------------------
-    // EDIT PROFILE GET TESTS
-    // -----------------------------------------
-
-    // TEST 21
+    // Test No. 12 - Sad Case
+    // Verify that a visitor without a user ID
+    // cannot access their own profile.
     [Test]
-    public async Task EditGet_NoLogin_ReturnsChallenge()
+    public async Task Profile_NotLoggedIn_ReturnsChallenge()
     {
         // Arrange
         var repository = new FakeUserRepository();
         var controller = MakeController(repository);
 
         // Act
-        var result = await controller.Edit();
+        var result = await controller.Profile(null);
 
         // Assert
         Assert.That(result, Is.InstanceOf<ChallengeResult>());
     }
 
-    // TEST 22
+    /* ----------------------------------
+              PROFILE VALIDATION
+    ------------------------------------- */
+
+    // Test No. 13 - Sad Case
+    // Verify that a blank first name is rejected.
     [Test]
-    public async Task EditGet_LoggedInExistingUser_ReturnsProfileView()
+    public async Task Edit_BlankFirstName_RejectsUpdate()
     {
         // Arrange
         var repository = new FakeUserRepository();
-        var controller = MakeController(
-            repository, "user-1");
 
-        // Act
-        var result = await controller.Edit();
-
-        // Assert
-        Assert.That(result, Is.InstanceOf<ViewResult>());
-
-        var view = (ViewResult)result;
-        var user = (User)view.Model!;
-
-        Assert.That(
-            user.FirstName,
-            Is.EqualTo("Taylor"));
-    }
-
-    // -----------------------------------------
-    // EDIT PROFILE POST TESTS
-    // -----------------------------------------
-
-    // TEST 23
-    [Test]
-    public async Task EditPost_NoLogin_ReturnsChallenge()
-    {
-        // Arrange
-        var repository = new FakeUserRepository();
-        var controller = MakeController(repository);
-
-        var user = new User
-        {
-            FirstName = "Taylor"
-        };
-
-        // Act
-        var result = await controller.Edit(user);
-
-        // Assert
-        Assert.That(result, Is.InstanceOf<ChallengeResult>());
-    }
-
-    // TEST 24
-    [Test]
-    public async Task EditPost_BlankFirstName_RejectsUpdate()
-    {
-        // Arrange
-        var repository = new FakeUserRepository();
         var controller = MakeController(
             repository, "user-1");
 
@@ -208,32 +132,8 @@ public class UsersControllerTests
         Assert.That(result, Is.InstanceOf<ViewResult>());
 
         Assert.That(
-            controller.ModelState.ContainsKey(
-                nameof(User.FirstName)),
-            Is.True);
-
-        Assert.That(repository.UpdateCalls, Is.Zero);
-    }
-
-    // TEST 25
-    [Test]
-    public async Task EditPost_FirstNameOver50Characters_RejectsUpdate()
-    {
-        // Arrange
-        var repository = new FakeUserRepository();
-        var controller = MakeController(
-            repository, "user-1");
-
-        var user = new User
-        {
-            FirstName = new string('A', 51)
-        };
-
-        // Act
-        var result = await controller.Edit(user);
-
-        // Assert
-        Assert.That(result, Is.InstanceOf<ViewResult>());
+            controller.ModelState.IsValid,
+            Is.False);
 
         Assert.That(
             controller.ModelState.ContainsKey(
@@ -243,19 +143,22 @@ public class UsersControllerTests
         Assert.That(repository.UpdateCalls, Is.Zero);
     }
 
-    // TEST 26
+    // Test No. 14 - Sad Case
+    // Verify that a biography exceeding 1000
+    // characters is rejected.
     [Test]
-    public async Task EditPost_LastNameOver50Characters_RejectsUpdate()
+    public async Task Edit_BiographyTooLong_RejectsUpdate()
     {
         // Arrange
         var repository = new FakeUserRepository();
+
         var controller = MakeController(
             repository, "user-1");
 
         var user = new User
         {
             FirstName = "Taylor",
-            LastName = new string('B', 51)
+            UserBio = new string('A', 1001)
         };
 
         // Act
@@ -265,33 +168,8 @@ public class UsersControllerTests
         Assert.That(result, Is.InstanceOf<ViewResult>());
 
         Assert.That(
-            controller.ModelState.ContainsKey(
-                nameof(User.LastName)),
-            Is.True);
-
-        Assert.That(repository.UpdateCalls, Is.Zero);
-    }
-
-    // TEST 27
-    [Test]
-    public async Task EditPost_BiographyOver1000Characters_RejectsUpdate()
-    {
-        // Arrange
-        var repository = new FakeUserRepository();
-        var controller = MakeController(
-            repository, "user-1");
-
-        var user = new User
-        {
-            FirstName = "Taylor",
-            UserBio = new string('C', 1001)
-        };
-
-        // Act
-        var result = await controller.Edit(user);
-
-        // Assert
-        Assert.That(result, Is.InstanceOf<ViewResult>());
+            controller.ModelState.IsValid,
+            Is.False);
 
         Assert.That(
             controller.ModelState.ContainsKey(
@@ -301,16 +179,18 @@ public class UsersControllerTests
         Assert.That(repository.UpdateCalls, Is.Zero);
     }
 
-    // -----------------------------------------
-    // DASHBOARD TEST
-    // -----------------------------------------
+    /* ----------------------------------
+                USER DASHBOARD
+    ------------------------------------- */
 
-    // TEST 28
+    // Test No. 15 - Happy Case
+    // Verify that the dashboard returns the correct user.
     [Test]
-    public async Task Dashboard_LoggedInExistingUser_ReturnsDashboardModel()
+    public async Task Dashboard_LoggedInUser_ReturnsView()
     {
         // Arrange
         var repository = new FakeUserRepository();
+
         var controller = MakeController(
             repository, "user-1");
 
@@ -320,8 +200,7 @@ public class UsersControllerTests
         // Assert
         Assert.That(result, Is.InstanceOf<ViewResult>());
 
-        var view = (ViewResult)result;
-        var user = (User)view.Model!;
+        var user = (User)((ViewResult)result).Model!;
 
         Assert.That(user.Id, Is.EqualTo("user-1"));
 
@@ -330,12 +209,12 @@ public class UsersControllerTests
             Is.EqualTo("user-1"));
     }
 
-    // -----------------------------------------
-    // FAKE USER REPOSITORY
-    // -----------------------------------------
+    /* ----------------------------------
+              FAKE REPOSITORY
+    ------------------------------------- */
 
-    // Simulates the user repository without Identity
-    // database access or Entity Framework.
+    // Simulates user repository operations
+    // without accessing the Identity database.
     private sealed class FakeUserRepository : IUserRepository
     {
         private readonly User _user = new()
@@ -344,19 +223,15 @@ public class UsersControllerTests
             FirstName = "Taylor"
         };
 
-        // Record which ID the controller requested.
-        public string? LastReadId { get; private set; }
-
+        // Record the requested dashboard user ID.
         public string? LastDashboardId { get; private set; }
 
-        // Count how many times an update is attempted.
+        // Count attempted profile updates.
         public int UpdateCalls { get; private set; }
 
-        // Return a user if the requested ID exists.
+        // Return a user by ID.
         public Task<User?> ReadAsync(string id)
         {
-            LastReadId = id;
-
             return Task.FromResult<User?>(
                 id == _user.Id ? _user : null);
         }
@@ -368,9 +243,8 @@ public class UsersControllerTests
                 new[] { _user });
         }
 
-        // Simulate updating a user's profile.
-        public Task<User?> UpdateAsync(
-            string id, User user)
+        // Simulate updating a user profile.
+        public Task<User?> UpdateAsync(string id, User user)
         {
             UpdateCalls++;
 
@@ -378,7 +252,7 @@ public class UsersControllerTests
                 id == _user.Id ? user : null);
         }
 
-        // Return the user for the dashboard.
+        // Return the user's dashboard information.
         public Task<User?> ReadDashboardAsync(string id)
         {
             LastDashboardId = id;

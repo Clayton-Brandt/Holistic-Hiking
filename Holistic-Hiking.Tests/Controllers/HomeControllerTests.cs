@@ -8,10 +8,12 @@ namespace Holistic_Hiking.Tests.Controllers;
 [TestFixture]
 public class HomeControllerTests
 {
-    // -----------------------------------------
-    // TEST 29 - HOME PAGE
-    // -----------------------------------------
+    /* ----------------------------------
+                  HOME PAGE
+    ------------------------------------- */
 
+    // Test No. 16 - Happy Case
+    // Verify that the Index action returns a view.
     [Test]
     public void Index_ReturnsView()
     {
@@ -25,10 +27,12 @@ public class HomeControllerTests
         Assert.That(result, Is.InstanceOf<ViewResult>());
     }
 
-    // -----------------------------------------
-    // TEST 30 - ABOUT PAGE
-    // -----------------------------------------
+    /* ----------------------------------
+                  ABOUT PAGE
+    ------------------------------------- */
 
+    // Test No. 17 - Happy Case
+    // Verify that the About action returns a view.
     [Test]
     public void About_ReturnsView()
     {
