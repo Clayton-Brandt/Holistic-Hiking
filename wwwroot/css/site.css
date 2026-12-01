@@ -437,3 +437,7 @@ hr {
     position: relative;
     max-width: 720px;
 }
+/* Ratings */
+.rating-stars .bi {
+  color: #f5b301;
+}

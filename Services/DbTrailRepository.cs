@@ -31,7 +31,9 @@ public class DbTrailRepository : ITrailRepository
     // Read All Trails 
     public async Task<IEnumerable<Trail>> ReadAllAsync ()
     {
-        return await _context.Trails.ToListAsync();
+        return await _context.Trails
+            .Include(t => t.Ratings)
+            .ToListAsync();
     }
 
     // Update Trail
