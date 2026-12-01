@@ -28,6 +28,10 @@
   <PackageReference Include="DotNetEnv" Version="3.2.0" />
 
   <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
+
+  <PackageReference Include="NuGet.Packaging" Version="6.12.5" />
+
+  <PackageReference Include="NuGet.Protocol" Version="6.12.5" />
 </ItemGroup>
 
 
