@@ -7,6 +7,10 @@ dotnet restore
 ```
 
 ```bash
+dotnet ef database drop
+```
+
+```bash
 dotnet ef database update
 ```
 
