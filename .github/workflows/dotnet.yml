@@ -6,13 +6,12 @@ name: .NET
 on:
   push:
     branches: [ "main" ]
-    workflow_dispatch: # Enables manual runs
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch: # Enables manual runs
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
@@ -22,8 +21,8 @@ jobs:
       with:
         dotnet-version: 10.0.x
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore Holistic-Hiking.Tests/Holistic-Hiking.Tests.csproj
     - name: Build
-      run: dotnet build --no-restore
+      run: dotnet build Holistic-Hiking.Tests/Holistic-Hiking.Tests.csproj --no-restore
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test Holistic-Hiking.Tests/Holistic-Hiking.Tests.csproj --no-build --verbosity normal
