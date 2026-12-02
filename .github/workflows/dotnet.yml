@@ -6,6 +6,7 @@ name: .NET
 on:
   push:
     branches: [ "main" ]
+    workflow_dispatch: # Enables manual runs
   pull_request:
     branches: [ "main" ]
 
